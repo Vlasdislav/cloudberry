@@ -94,7 +94,7 @@
 #   Export required variables:
 #     export SRC_DIR=/path/to/cloudberry/source
 #   Then run:
-#     ./configure-cloudberry.sh
+#     ./configure-cloudberry.sh [configure options]
 #
 # Exit Codes:
 #   0 - Configuration completed successfully
@@ -173,7 +173,7 @@ fi
 # Configure build
 log_section "Configure"
 execute_cmd ./configure --prefix=${BUILD_DESTINATION} \
-            --with-copy-program="${WITH_COPY_PROGRAM:-no}" \
+            --without-copy-program \
             --disable-external-fts \
             --enable-gpcloud \
             --enable-ic-proxy \
@@ -204,7 +204,8 @@ execute_cmd ./configure --prefix=${BUILD_DESTINATION} \
             ${CONFIGURE_LLVM_OPTS} \
      ${CONFIGURE_EXTRA_OPTS:-} \
             --with-includes=/usr/local/xerces-c/include \
-            --with-libraries=${BUILD_DESTINATION}/lib || exit 4
+            --with-libraries=${BUILD_DESTINATION}/lib \
+            "$@" || exit 4
 log_section_end "Configure"
 
 # Capture version information
